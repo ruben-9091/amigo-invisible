@@ -74,7 +74,7 @@ export function HomePage() {
         <section className="intro">
           <p className="eyebrow">Un enlace para todos</p>
           <h1>
-            Un sorteo, <em>cinco móviles.</em>
+            Forjado en los fuegos del presupuesto ajustado, llega... <em>lebubus invisible.</em>
           </h1>
           <p className="lead">
             Crea la sala con todos los nombres, comparte el enlace y que cada uno saque

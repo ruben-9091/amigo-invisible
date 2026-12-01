@@ -276,7 +276,8 @@ export function CreateRoomForm({ onCreated }: CreateRoomFormProps) {
             + Añadir persona
           </button>
           <span className="muted form-actions__hint">
-            La foto es opcional. Se recorta y comprime en tu móvil.
+            La foto es opcional. Se recorta y comprime; los GIF se guardan animados
+            (máx. 600 KB).
           </span>
         </div>
 

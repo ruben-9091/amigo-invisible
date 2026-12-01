@@ -199,7 +199,7 @@ begin
       raise exception 'INVALID_PHONE';
     end if;
 
-    if v_photo is not null and length(v_photo) > 300000 then
+    if v_photo is not null and length(v_photo) > 900000 then
       raise exception 'PHOTO_TOO_LARGE';
     end if;
 

@@ -93,7 +93,7 @@ La app es 100 % estática y usa rutas por hash, así que no necesita rewrites ni
 
 - WhatsApp no permite enviar mensajes automáticos sin su API oficial. Por eso el envío es manual con `wa.me`: el mensaje y el enlace van prerrellenados.
 - El plan gratuito de Supabase pausa proyectos inactivos tras unos días. Se reactiva desde el panel de Supabase y los datos se conservan.
-- Las fotos se recortan a 512 px y se comprimen en el navegador antes de subirlas (unos 30-80 KB).
+- Las fotos se recortan a 512 px y se comprimen en el navegador antes de subirlas (unos 30-80 KB). Los **GIF** se guardan tal cual para conservar la animación, con un máximo de 600 KB.
 - Entre 3 y 20 participantes por sala.
 
 ## Estructura

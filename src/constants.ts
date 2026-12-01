@@ -32,6 +32,12 @@ export const DEFAULT_EMOJI = EMOJIS[0]
 /** Tamaño máximo del data URL de la foto comprimida. */
 export const MAX_PHOTO_LENGTH = 140000
 
+/** Los GIF no se recomprimen (perderían la animación), así que van aparte. */
+export const MAX_GIF_BYTES = 600 * 1024
+
+/** Longitud máxima del data URL de un GIF animado guardado tal cual. */
+export const MAX_GIF_LENGTH = 830000
+
 /** Cada cuánto se refresca la sala compartida. */
 export const POLL_INTERVAL = 4000
 

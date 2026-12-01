@@ -1,7 +1,28 @@
-import { MAX_PHOTO_LENGTH } from '../constants'
+import { MAX_GIF_BYTES, MAX_GIF_LENGTH, MAX_PHOTO_LENGTH } from '../constants'
 
 const SIZES = [512, 448, 384, 320, 256]
 const QUALITIES = [0.82, 0.72, 0.62, 0.52, 0.42]
+
+function isGif(file: File): boolean {
+  return file.type === 'image/gif' || /\.gif$/i.test(file.name)
+}
+
+function readAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result)
+      } else {
+        reject(new Error('No se pudo leer el archivo.'))
+      }
+    }
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo.'))
+
+    reader.readAsDataURL(file)
+  })
+}
 
 function loadImage(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -48,12 +69,34 @@ function renderSquare(
 }
 
 /**
- * Recorta en cuadrado, reduce y comprime la foto antes de subirla.
+ * Prepara la foto antes de subirla.
+ *
+ * - JPG/PNG/WebP: recorta en cuadrado, reduce y comprime a JPEG.
+ * - GIF: se guarda tal cual para conservar la animación (máximo 600 KB).
  */
 export async function compressPhoto(file: File): Promise<string> {
-  if (!file.type.startsWith('image/')) {
+  const gif = isGif(file)
+
+  if (!gif && !file.type.startsWith('image/')) {
     throw new Error('El archivo debe ser una imagen.')
   }
+
+  if (gif) {
+    if (file.size > MAX_GIF_BYTES) {
+      throw new Error(
+        'El GIF es demasiado grande (máximo 600 KB). Prueba con uno más ligero.',
+      )
+    }
+
+    const dataUrl = await readAsDataUrl(file)
+
+    if (dataUrl.length > MAX_GIF_LENGTH) {
+      throw new Error('No se pudo preparar el GIF. Prueba con uno más ligero.')
+    }
+
+    return dataUrl
+  }
+
   if (file.size > 20 * 1024 * 1024) {
     throw new Error('La imagen es demasiado grande (máximo 20 MB).')
   }

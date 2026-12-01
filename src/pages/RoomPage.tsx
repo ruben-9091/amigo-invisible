@@ -214,14 +214,14 @@ export function RoomPage({ code }: RoomPageProps) {
     content = (
       <>
         <header className="card-intro">
-          <p className="eyebrow">Hola, {cardView.recipient}</p>
-          <h1>Tu tarjeta está lista</h1>
-          <p>Rasca con el dedo y descubre a quién te toca regalar.</p>
+          <p className="eyebrow">Hola imbecil o imbecila, {cardView.recipient}</p>
+          <h1>Tu puta tarjeta está lista</h1>
+          <p>Rasca con el dedo roñoso que tienes y descubre a quién te toca hacerle un regalo cutre.</p>
         </header>
 
         <ScratchCard payload={cardView} />
 
-        <p className="card-secret">🤫 Mantén el secreto hasta el intercambio.</p>
+        <p className="card-secret">🤫 Mantén el secreto hasta el intercambio, aunque Rubén lo adivinará.</p>
       </>
     )
   } else if (status) {
@@ -256,11 +256,11 @@ export function RoomPage({ code }: RoomPageProps) {
           <span className="ready-card__icon" aria-hidden="true">
             ✨
           </span>
-          <p className="eyebrow">El sorteo ya está hecho</p>
-          <h1>Tu tarjeta está lista</h1>
+          <p className="eyebrow">Hola imbécil o imbecila, el sorteo ya está hecho</p>
+          <h1>Tu puta tarjeta está lista</h1>
           <p className="muted">
-            Solo tú puedes verla. Pulsa el botón y rasca con el dedo para descubrir a
-            quién te toca regalar.
+            Solo tú puedes verla. Pulsa el botón y rasca con el dedo roñoso que tienes para descubrir a
+            quién te toca hacerle un regalo cutre.
           </p>
 
           {error && (
@@ -319,7 +319,7 @@ export function RoomPage({ code }: RoomPageProps) {
 
       <div className="room-top">
         <a className="card-brand" href="#/" aria-label="Amigo Invisible, inicio">
-          🎁 Amigo Invisible
+          🎁 Forjado en los fuegos del presupuesto ajustado, llega... <em>lebubus invisible.</em>
         </a>
         <span className="code-chip">Sala {code}</span>
       </div>
