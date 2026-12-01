@@ -19,13 +19,13 @@ export function WaitingRoom({ participant, room, onLeave }: WaitingRoomProps) {
         🎁
       </span>
 
-      <p className="eyebrow">Estás dentro</p>
+      <p className="eyebrow">Estás dentro, ahora a fingir ilusión.</p>
       <h1>Hola, {participant.name}</h1>
 
       <p className="muted">
         {allIn
-          ? 'Ya estáis todos. Solo falta que quien organiza pulse «Iniciar sorteo».'
-          : 'En cuanto quien organiza inicie el sorteo, podrás sacar tu tarjeta aquí mismo.'}
+          ? 'Ya estáis todos. Solo falta que quien organiza pulse «Iniciar sorteo», cuando la puta gentuza se meta en la aplicación.'
+          : 'En cuanto quien organiza inicie el sorteo, podrás sacar tu puta tarjeta aquí mismo.'}
       </p>
 
       <div className="progress">
