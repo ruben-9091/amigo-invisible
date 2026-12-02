@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BackgroundMusic } from '../components/BackgroundMusic'
 import { JoinRoom } from '../components/JoinRoom'
 import { MissedCard } from '../components/MissedCard'
 import { ReadyCard } from '../components/ReadyCard'
@@ -81,7 +82,10 @@ function PreviewTop() {
       <a className="card-brand" href="#/" aria-label="Amigo Invisible, inicio">
         🎁 Forjado en los fuegos del presupuesto ajustado, llega... <em>lebubus invisible.</em>
       </a>
-      <span className="code-chip">Sala {room.code}</span>
+      <div className="room-top__actions">
+        <span className="code-chip">Sala {room.code}</span>
+        <BackgroundMusic />
+      </div>
     </div>
   )
 }

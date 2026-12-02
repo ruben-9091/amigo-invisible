@@ -41,6 +41,12 @@ export const MAX_GIF_LENGTH = 830000
 /** Cada cuánto se refresca la sala compartida. */
 export const POLL_INTERVAL = 4000
 
+/** Música de ambiente de la experiencia del participante. */
+export const MUSIC_SRC = '/music/ambiente-navideno.mp3'
+
+/** Volumen final de la música (0 a 1). */
+export const MUSIC_VOLUME = 0.35
+
 /** Fallos de los últimos 4 dígitos antes de bloquear temporalmente. */
 export const MAX_TAIL_ATTEMPTS = 8
 

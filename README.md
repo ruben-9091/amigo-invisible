@@ -90,6 +90,17 @@ La app es 100 % estática y usa rutas por hash, así que no necesita rewrites ni
 - **Seguimiento**: el panel muestra *Sin entrar*, *Dentro* y *Tarjeta abierta*, además de las asignaciones ocultas tras *Ver asignaciones*.
 - **Recordatorios**: el botón de WhatsApp reabre el chat con el mensaje y el enlace ya escritos.
 
+## Música de ambiente
+
+La experiencia del participante (entrar, espera, tarjeta lista y rascable) lleva música suave en bucle. El panel del organizador y la portada no la reproducen.
+
+- El archivo está en `public/music/ambiente-navideno.mp3`.
+- Para cambiarlo, sustituye ese archivo manteniendo el nombre o edita `MUSIC_SRC` en `src/constants.ts`.
+- El volumen final se ajusta con `MUSIC_VOLUME` (0 a 1) en el mismo archivo.
+- Los navegadores no permiten audio con sonido antes de una interacción: la música arranca con el primer toque, clic o tecla en la pantalla del participante.
+- El botón del altavoz en la barra superior silencia o reactiva la música y recuerda la preferencia en `localStorage` (`amigo-invisible:music`). Si el archivo no carga, el botón se oculta.
+- Usa una pista de la que tengas derechos. La canción incluida la aporta el responsable del proyecto y no está cubierta por la licencia del código.
+
 ## Seguridad y privacidad
 
 - Las tablas tienen **RLS activado y ningún permiso directo** para el cliente. Solo se puede llamar a funciones RPC concretas.
@@ -120,7 +131,9 @@ src/pages/RoomPage.tsx       Entrada, espera, tarjeta y errores
 src/pages/PreviewPage.tsx    Vistas de diseño con datos falsos (solo desarrollo)
 src/pages/AdminPage.tsx      Panel del organizador
 src/components/ScratchCard.tsx
+src/components/BackgroundMusic.tsx  Música de ambiente y botón de silencio
 src/components/aurora/       Fondo Aurora de React Bits (MIT + Commons Clause)
+public/music/                Pista de música de ambiente
 ```
 
 ## Créditos

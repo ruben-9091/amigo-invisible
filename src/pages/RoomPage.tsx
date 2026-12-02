@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
+import { BackgroundMusic } from '../components/BackgroundMusic'
 import { JoinRoom } from '../components/JoinRoom'
 import { MissedCard } from '../components/MissedCard'
 import { ReadyCard } from '../components/ReadyCard'
@@ -284,7 +285,10 @@ export function RoomPage({ code }: RoomPageProps) {
         <a className="card-brand" href="#/" aria-label="Amigo Invisible, inicio">
           🎁 Forjado en los fuegos del presupuesto ajustado, llega... <em>lebubus invisible.</em>
         </a>
-        <span className="code-chip">Sala {code}</span>
+        <div className="room-top__actions">
+          <span className="code-chip">Sala {code}</span>
+          <BackgroundMusic />
+        </div>
       </div>
 
       {content}

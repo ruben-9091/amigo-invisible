@@ -2162,6 +2162,62 @@
   color: var(--cream);
 }
 
+.room-top__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-toggle {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 61, 82, 0.38);
+  border-radius: 999px;
+  background: rgba(8, 6, 7, 0.55);
+  color: var(--cream-soft);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.music-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.music-toggle:hover {
+  border-color: var(--ember-bright);
+  background: rgba(200, 16, 46, 0.22);
+  color: var(--cream);
+}
+
+.music-toggle.is-playing {
+  border-color: rgba(108, 240, 173, 0.5);
+  background: rgba(47, 158, 107, 0.18);
+  box-shadow: 0 0 22px -6px rgba(108, 240, 173, 0.7);
+  color: var(--mint-bright);
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid var(--mint-bright);
+  outline-offset: 3px;
+}
+
 /* ---------- Paneles ---------- */
 
 .card-screen .room-panel {
@@ -2598,6 +2654,20 @@
 
   .card-screen .code-chip {
     font-size: 12px;
+  }
+
+  .room-top__actions {
+    gap: 6px;
+  }
+
+  .music-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .music-toggle svg {
+    width: 17px;
+    height: 17px;
   }
 
   .preview-nav__label {
