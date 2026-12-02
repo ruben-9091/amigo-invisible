@@ -19,12 +19,12 @@ export const EMOJIS = [
 ] as const
 
 export const CARD_COLORS = [
-  '#2f7d5f',
-  '#b23a48',
-  '#b07d2b',
-  '#3f6f9f',
-  '#7a5299',
-  '#6b7f3a',
+  '#c8102e',
+  '#2f9e6b',
+  '#ff3d52',
+  '#6cf0ad',
+  '#8f1224',
+  '#1f7a52',
 ] as const
 
 export const DEFAULT_EMOJI = EMOJIS[0]

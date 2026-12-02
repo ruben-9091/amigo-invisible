@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { JoinRoom } from '../components/JoinRoom'
+import { MissedCard } from '../components/MissedCard'
+import { ReadyCard } from '../components/ReadyCard'
+import { RoomBackground } from '../components/RoomBackground'
 import { ScratchCard } from '../components/ScratchCard'
 import { WaitingRoom } from '../components/WaitingRoom'
 import { POLL_INTERVAL, colorForName } from '../constants'
@@ -227,20 +230,7 @@ export function RoomPage({ code }: RoomPageProps) {
   } else if (status) {
     if (status.missed) {
       content = (
-        <section className="room-panel missed-card">
-          <span className="missed-card__icon" aria-hidden="true">
-            🕰️
-          </span>
-          <p className="eyebrow">Se te pasó el turno</p>
-          <h1>El sorteo se hizo sin ti</h1>
-          <p className="muted">
-            Ya hay {status.room.joinedCount} personas con su tarjeta. Pide a quien
-            organiza que reinicie el sorteo si quieres entrar esta vez.
-          </p>
-          <button type="button" className="btn btn--ghost" onClick={handleLeave}>
-            Salir de la sala
-          </button>
-        </section>
+        <MissedCard joinedCount={status.room.joinedCount} onLeave={handleLeave} />
       )
     } else if (status.status === 'open') {
       content = (
@@ -252,41 +242,14 @@ export function RoomPage({ code }: RoomPageProps) {
       )
     } else {
       content = (
-        <section className="room-panel ready-card">
-          <span className="ready-card__icon" aria-hidden="true">
-            ✨
-          </span>
-          <p className="eyebrow">Hola imbécil o imbecila, el sorteo ya está hecho</p>
-          <h1>Tu puta tarjeta está lista</h1>
-          <p className="muted">
-            Solo tú puedes verla. Pulsa el botón y rasca con el dedo roñoso que tienes para descubrir a
-            quién te toca hacerle un regalo cutre.
-          </p>
-
-          {error && (
-            <p className="form-error" role="alert">
-              {error.message}
-            </p>
-          )}
-
-          <button
-            type="button"
-            className="btn btn--gold btn--lg"
-            onClick={handleReveal}
-            disabled={revealing}
-          >
-            {revealing
-              ? 'Preparando…'
-              : status.revealed
-                ? 'Volver a ver mi tarjeta'
-                : 'Sacar mi tarjeta'}
-          </button>
-
-          <p className="ready-card__hint">
-            {status.room.joinedCount} de {status.room.totalCount} personas han entrado en
-            el sorteo.
-          </p>
-        </section>
+        <ReadyCard
+          joinedCount={status.room.joinedCount}
+          totalCount={status.room.totalCount}
+          revealed={status.revealed}
+          revealing={revealing}
+          error={error?.message ?? null}
+          onReveal={handleReveal}
+        />
       )
     }
   } else if (error) {
@@ -315,7 +278,7 @@ export function RoomPage({ code }: RoomPageProps) {
 
   return (
     <main className="card-screen">
-      <div className="card-screen__lights" aria-hidden="true" />
+      <RoomBackground />
 
       <div className="room-top">
         <a className="card-brand" href="#/" aria-label="Amigo Invisible, inicio">

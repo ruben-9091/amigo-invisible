@@ -50,6 +50,18 @@ npm run lint
 npm run preview
 ```
 
+### Previsualizar las pantallas del participante
+
+Con el servidor de desarrollo en marcha puedes abrir estos atajos, que usan datos falsos y **no llaman a Supabase**:
+
+- `#/preview/union` · elegir nombre y entrar
+- `#/preview/espera` · sala de espera
+- `#/preview/lista` · tarjeta lista (el botón abre la rascable)
+- `#/preview/rascable` · tarjeta rascable
+- `#/preview/fuera` · llegaste después del sorteo
+
+Solo existen en desarrollo (`import.meta.env.DEV`); en producción esas rutas no se muestran.
+
 ### Probar sin crear un proyecto de Supabase (opcional)
 
 Con Docker puedes levantar Supabase en local con `npx supabase start`, ejecutar `supabase/schema.sql` en esa base de datos y apuntar `.env.local` a su API local. La app acepta `http://localhost` y `http://127.0.0.1` para desarrollo; en producción solo se considera configurada una URL `https://`.
@@ -105,9 +117,15 @@ src/lib/supabase.ts          Cliente y detección de configuración
 src/lib/local.ts             Sesión del participante y token de admin
 src/pages/HomePage.tsx       Crear sala / entrar con código
 src/pages/RoomPage.tsx       Entrada, espera, tarjeta y errores
+src/pages/PreviewPage.tsx    Vistas de diseño con datos falsos (solo desarrollo)
 src/pages/AdminPage.tsx      Panel del organizador
 src/components/ScratchCard.tsx
+src/components/aurora/       Fondo Aurora de React Bits (MIT + Commons Clause)
 ```
+
+## Créditos
+
+El fondo animado usa el componente **Aurora** de [React Bits](https://reactbits.dev/backgrounds/aurora), de David Haz, bajo licencia MIT + Commons Clause. El aviso completo está en `src/components/aurora/LICENSE-react-bits.md`.
 
 ## Problemas frecuentes
 

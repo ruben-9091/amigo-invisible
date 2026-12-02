@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 
-const COLORS = ['#d9a441', '#c0392b', '#fdf7ea', '#2f7d5f', '#7a5299', '#3f6f9f']
+const COLORS = ['#c8102e', '#ff3d52', '#2f9e6b', '#6cf0ad', '#f8eee6', '#8f1224']
 
 type Piece = {
   id: number

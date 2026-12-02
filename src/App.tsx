@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AdminPage } from './pages/AdminPage'
 import { HomePage } from './pages/HomePage'
+import { PreviewPage } from './pages/PreviewPage'
+import type { PreviewView } from './pages/PreviewPage'
 import { RoomPage } from './pages/RoomPage'
 import { SetupPage } from './pages/SetupPage'
 import { isSupabaseConfigured } from './lib/supabase'
@@ -10,6 +12,9 @@ type Route =
   | { name: 'home' }
   | { name: 'room'; code: string }
   | { name: 'admin'; code: string; token: string }
+  | { name: 'preview'; view: PreviewView }
+
+const PREVIEW_VIEWS: PreviewView[] = ['union', 'espera', 'lista', 'rascable', 'fuera']
 
 function decode(value: string | undefined): string {
   if (!value) return ''
@@ -22,6 +27,11 @@ function decode(value: string | undefined): string {
 
 function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
+
+  if (parts[0] === 'preview' && parts[1]) {
+    const view = PREVIEW_VIEWS.find((candidate) => candidate === parts[1])
+    if (view) return { name: 'preview', view }
+  }
 
   if (parts[0] === 'sala' && parts[1]) {
     return { name: 'room', code: decode(parts[1]).toUpperCase() }
@@ -50,6 +60,17 @@ function App() {
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
+
+  useEffect(() => {
+    const participant = route.name === 'room' || route.name === 'preview'
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', participant ? '#080607' : '#f6efe3')
+  }, [route])
+
+  if (route.name === 'preview' && import.meta.env.DEV) {
+    return <PreviewPage key={route.view} view={route.view} />
+  }
 
   if (!isSupabaseConfigured) {
     return <SetupPage />

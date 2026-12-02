@@ -1,0 +1,25 @@
+/**
+ * Aurora — React Bits
+ * https://reactbits.dev/backgrounds/aurora
+ *
+ * Copyright (c) 2026 David Haz
+ * MIT + Commons Clause License Condition v1.0
+ * See LICENSE-react-bits.md in this folder for the full license text.
+ *
+ * Adapted for this project: removed the 'use client' directive.
+ */
+
+.aurora-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.aurora-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

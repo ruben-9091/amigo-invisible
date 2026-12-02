@@ -46,24 +46,38 @@ export function ScratchCard({ payload }: ScratchCardProps) {
     context.clearRect(0, 0, width, height)
 
     const gradient = context.createLinearGradient(0, 0, width, height)
-    gradient.addColorStop(0, '#164a3b')
-    gradient.addColorStop(0.55, '#0b2a22')
-    gradient.addColorStop(1, '#5b1f24')
+    gradient.addColorStop(0, '#170509')
+    gradient.addColorStop(0.52, '#3a0812')
+    gradient.addColorStop(1, '#c8102e')
     context.fillStyle = gradient
+    context.fillRect(0, 0, width, height)
+
+    const glow = context.createRadialGradient(
+      width / 2,
+      height * 0.34,
+      0,
+      width / 2,
+      height * 0.34,
+      width * 0.62,
+    )
+    glow.addColorStop(0, 'rgba(255, 61, 82, 0.34)')
+    glow.addColorStop(1, 'rgba(255, 61, 82, 0)')
+    context.fillStyle = glow
     context.fillRect(0, 0, width, height)
 
     for (let i = 0; i < 26; i += 1) {
       const x = (((i * 73) % 100) / 100) * width
       const y = (((i * 37) % 100) / 100) * height
       const radius = 0.8 + (i % 3) * 0.7
+      const sparkle = i % 3 === 0 ? '108, 240, 173' : '248, 238, 230'
       context.beginPath()
       context.arc(x, y, radius, 0, Math.PI * 2)
-      context.fillStyle = `rgba(255, 255, 255, ${0.06 + (i % 4) * 0.02})`
+      context.fillStyle = `rgba(${sparkle}, ${0.08 + (i % 4) * 0.03})`
       context.fill()
     }
 
     context.save()
-    context.strokeStyle = 'rgba(217, 164, 65, 0.32)'
+    context.strokeStyle = 'rgba(108, 240, 173, 0.38)'
     context.lineWidth = 1
     context.setLineDash([4, 8])
     context.strokeRect(12, 12, width - 24, height - 24)
@@ -71,26 +85,26 @@ export function ScratchCard({ payload }: ScratchCardProps) {
 
     context.textAlign = 'center'
 
-    context.fillStyle = 'rgba(217, 164, 65, 0.9)'
-    context.font = `600 ${Math.round(width * 0.043)}px Outfit, system-ui, sans-serif`
+    context.fillStyle = 'rgba(108, 240, 173, 0.92)'
+    context.font = `600 ${Math.round(width * 0.05)}px Outfit, system-ui, sans-serif`
     context.fillText('AMIGO INVISIBLE', width / 2, height * 0.135)
 
     context.font = `${Math.round(width * 0.17)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`
     context.fillText('🎁', width / 2, height * 0.36)
 
-    context.fillStyle = '#fdf7ea'
+    context.fillStyle = '#f8eee6'
     context.font = `700 ${Math.round(width * 0.095)}px Outfit, system-ui, sans-serif`
     context.fillText('RASCA AQUÍ', width / 2, height * 0.56)
 
-    context.fillStyle = 'rgba(253, 247, 234, 0.68)'
-    context.font = `400 ${Math.round(width * 0.045)}px Outfit, system-ui, sans-serif`
+    context.fillStyle = 'rgba(248, 238, 230, 0.7)'
+    context.font = `400 ${Math.round(width * 0.052)}px Outfit, system-ui, sans-serif`
     context.fillText('y descubre a quién te toca', width / 2, height * 0.63)
 
     context.font = `${Math.round(width * 0.075)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`
     context.fillText('✨', width / 2, height * 0.73)
 
-    context.fillStyle = 'rgba(253, 247, 234, 0.5)'
-    context.font = `400 ${Math.round(width * 0.036)}px Outfit, system-ui, sans-serif`
+    context.fillStyle = 'rgba(248, 238, 230, 0.72)'
+    context.font = `400 ${Math.round(width * 0.045)}px Outfit, system-ui, sans-serif`
     context.fillText('desliza el dedo o el ratón', width / 2, height * 0.86)
   }, [])
 

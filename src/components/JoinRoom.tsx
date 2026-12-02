@@ -73,7 +73,9 @@ export function JoinRoom({ room, onJoin }: JoinRoomProps) {
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
-                className={`join-person${isSelected ? ' is-selected' : ''}`}
+                className={`join-person${isSelected ? ' is-selected' : ''}${
+                  person.joined ? ' is-joined' : ''
+                }${blocked ? ' is-blocked' : ''}`}
                 onClick={() => {
                   setSelected(person.id)
                   setError(null)
@@ -123,7 +125,7 @@ export function JoinRoom({ room, onJoin }: JoinRoomProps) {
           </p>
         )}
 
-        <button type="submit" className="btn btn--primary btn--lg" disabled={busy}>
+        <button type="submit" className="btn btn--ember btn--lg" disabled={busy}>
           {busy ? 'Comprobando…' : 'Entrar en la sala'}
         </button>
       </form>

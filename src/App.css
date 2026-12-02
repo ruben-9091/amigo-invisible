@@ -905,25 +905,6 @@
   pointer-events: none;
 }
 
-.card-screen__lights {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 6px;
-  background: repeating-linear-gradient(
-    90deg,
-    #d9a441 0 10px,
-    transparent 10px 26px,
-    #b23a48 26px 36px,
-    transparent 36px 52px,
-    #2f7d5f 52px 62px,
-    transparent 62px 78px
-  );
-  box-shadow: 0 0 22px rgba(217, 164, 65, 0.42);
-  opacity: 0.75;
-}
-
 .card-brand {
   position: relative;
   z-index: 1;
@@ -2086,3 +2067,541 @@
     font-size: 10px;
   }
 }
+
+/* ==========================================================================
+   Participante · tema rojo, negro y verde
+   ========================================================================== */
+
+.card-screen {
+  --night: #080607;
+  --night-soft: #100a0c;
+  --ember: #c8102e;
+  --ember-bright: #ff3d52;
+  --mint: #2f9e6b;
+  --mint-bright: #6cf0ad;
+  --cream: #f8eee6;
+  --cream-soft: rgba(248, 238, 230, 0.66);
+  --night-line: rgba(248, 238, 230, 0.14);
+
+  background: var(--night);
+  color: var(--cream);
+}
+
+.card-screen::before {
+  display: none;
+}
+
+.card-screen ::selection {
+  background: rgba(200, 16, 46, 0.55);
+  color: #fff;
+}
+
+.card-screen :focus-visible {
+  outline-color: var(--ember-bright);
+}
+
+.card-screen--preview {
+  padding-bottom: 42px;
+}
+
+/* ---------- Fondo animado ---------- */
+
+.room-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--night, #080607);
+  pointer-events: none;
+}
+
+.room-bg__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% -10%, rgba(200, 16, 46, 0.5), transparent 48%),
+    radial-gradient(circle at 84% 104%, rgba(47, 158, 107, 0.34), transparent 52%),
+    linear-gradient(180deg, #13070a, #080607 56%, #07100c);
+}
+
+.room-bg__aurora {
+  position: absolute;
+  inset: 0;
+}
+
+.room-bg__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% -12%,
+      transparent 18%,
+      rgba(8, 6, 7, 0.34) 62%,
+      rgba(8, 6, 7, 0.86) 100%
+    ),
+    linear-gradient(180deg, rgba(8, 6, 7, 0.1), rgba(8, 6, 7, 0.6));
+}
+
+/* ---------- Barra superior ---------- */
+
+.card-screen .card-brand {
+  color: var(--cream-soft);
+}
+
+.card-screen .card-brand em {
+  color: var(--mint-bright);
+}
+
+.card-screen .card-brand:hover {
+  color: var(--cream);
+}
+
+.card-screen .code-chip {
+  border-color: rgba(255, 61, 82, 0.38);
+  background: rgba(200, 16, 46, 0.16);
+  color: var(--cream);
+}
+
+/* ---------- Paneles ---------- */
+
+.card-screen .room-panel {
+  border: 1px solid var(--night-line);
+  background:
+    linear-gradient(160deg, rgba(30, 13, 17, 0.92), rgba(10, 7, 8, 0.9));
+  box-shadow:
+    0 40px 90px -34px #000,
+    0 0 0 1px rgba(200, 16, 46, 0.16),
+    0 0 64px -20px rgba(200, 16, 46, 0.5);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+}
+
+.card-screen .room-panel h1 {
+  color: var(--cream);
+}
+
+.card-screen .room-panel .eyebrow {
+  color: var(--ember-bright);
+}
+
+.card-screen .room-panel .muted,
+.card-screen .room-panel__foot,
+.card-screen .room-loading p,
+.card-screen .field__hint,
+.card-screen .ready-card__hint,
+.card-screen .waiting-hint {
+  color: var(--cream-soft);
+}
+
+.card-screen .room-loading {
+  min-height: 220px;
+}
+
+.card-screen .room-panel .gift-pulse {
+  filter: drop-shadow(0 0 20px rgba(255, 61, 82, 0.5));
+}
+
+/* ---------- Formularios ---------- */
+
+.card-screen .field__label {
+  color: var(--cream-soft);
+}
+
+.card-screen .field input {
+  border-color: rgba(248, 238, 230, 0.16);
+  background: rgba(8, 6, 7, 0.55);
+  color: var(--cream);
+  caret-color: var(--mint-bright);
+}
+
+.card-screen .field input::placeholder {
+  color: rgba(248, 238, 230, 0.34);
+}
+
+.card-screen .field input:focus {
+  border-color: var(--ember-bright);
+  box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.2);
+}
+
+.card-screen .field-error {
+  color: var(--ember-bright);
+}
+
+.card-screen .form-error,
+.card-screen .notice--error {
+  border-color: rgba(255, 61, 82, 0.34);
+  background: rgba(200, 16, 46, 0.14);
+  color: #ffd6db;
+}
+
+.card-screen .notice--warn {
+  border-color: rgba(255, 61, 82, 0.34);
+  background: rgba(200, 16, 46, 0.12);
+  color: #ffd6db;
+}
+
+.card-screen .notice--info {
+  border-color: rgba(108, 240, 173, 0.3);
+  background: rgba(47, 158, 107, 0.14);
+  color: #cdf7e2;
+}
+
+/* ---------- Lista para unirse ---------- */
+
+.card-screen .join-person {
+  border-color: var(--night-line);
+  background: rgba(248, 238, 230, 0.045);
+  color: var(--cream);
+}
+
+.card-screen .join-person:hover:not(:disabled) {
+  border-color: rgba(255, 61, 82, 0.48);
+  background: rgba(255, 61, 82, 0.08);
+}
+
+.card-screen .join-person.is-selected {
+  border-color: var(--ember-bright);
+  background: linear-gradient(120deg, rgba(200, 16, 46, 0.24), rgba(255, 61, 82, 0.1));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 61, 82, 0.5),
+    0 12px 30px -18px rgba(255, 61, 82, 0.9);
+}
+
+.card-screen .join-person__state {
+  color: rgba(248, 238, 230, 0.5);
+}
+
+.card-screen .join-person.is-joined .join-person__state {
+  color: var(--mint-bright);
+}
+
+.card-screen .join-person.is-blocked .join-person__state {
+  color: rgba(255, 61, 82, 0.75);
+}
+
+.card-screen .join-person:disabled {
+  opacity: 0.42;
+}
+
+.card-screen .join-list {
+  max-height: min(320px, 42vh);
+}
+
+/* ---------- Avatares ---------- */
+
+.card-screen .avatar {
+  border-color: color-mix(in srgb, var(--avatar-color, #c8102e) 68%, #f8eee6);
+  background: color-mix(in srgb, var(--avatar-color, #c8102e) 26%, #080607);
+}
+
+.card-screen .avatar--lg {
+  box-shadow:
+    0 0 0 8px rgba(248, 238, 230, 0.06),
+    0 18px 40px -20px rgba(0, 0, 0, 0.8),
+    0 0 54px -12px color-mix(in srgb, var(--avatar-color, #c8102e) 60%, transparent);
+}
+
+/* ---------- Botones ---------- */
+
+.btn--ember {
+  background: linear-gradient(135deg, #e01233, #a30d26);
+  box-shadow:
+    0 16px 34px -16px rgba(200, 16, 46, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #fff7f3;
+}
+
+.btn--ember:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff3d52, #c8102e);
+}
+
+.card-screen .btn--ghost {
+  border-color: rgba(248, 238, 230, 0.24);
+  background: rgba(248, 238, 230, 0.04);
+  color: var(--cream);
+}
+
+.card-screen .btn--ghost:hover:not(:disabled) {
+  border-color: var(--ember-bright);
+  background: rgba(200, 16, 46, 0.16);
+}
+
+.card-screen .text-btn {
+  color: var(--cream-soft);
+}
+
+.card-screen .text-btn:hover {
+  background: rgba(200, 16, 46, 0.16);
+  color: var(--cream);
+}
+
+/* ---------- Progreso y participantes ---------- */
+
+.card-screen .progress__meta {
+  color: var(--cream-soft);
+}
+
+.card-screen .progress__meta strong {
+  color: var(--mint-bright);
+}
+
+.card-screen .progress__track {
+  background: rgba(248, 238, 230, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(248, 238, 230, 0.06);
+}
+
+.card-screen .progress__track span {
+  background: linear-gradient(90deg, #1f7a52, var(--mint-bright));
+  box-shadow: 0 0 18px rgba(108, 240, 173, 0.55);
+}
+
+.card-screen .room-chip {
+  border-color: var(--night-line);
+  background: rgba(248, 238, 230, 0.05);
+  color: var(--cream-soft);
+}
+
+.card-screen .room-chip.is-in {
+  border-color: rgba(108, 240, 173, 0.34);
+  background: rgba(47, 158, 107, 0.16);
+  color: var(--cream);
+}
+
+.card-screen .waiting-dots span {
+  background: var(--mint-bright);
+  box-shadow: 0 0 10px rgba(108, 240, 173, 0.7);
+}
+
+/* ---------- Tarjeta lista / fuera del sorteo ---------- */
+
+.card-screen .ready-card__icon,
+.card-screen .missed-card__icon {
+  filter: drop-shadow(0 0 18px rgba(255, 61, 82, 0.55));
+}
+
+.card-screen .room-alert {
+  color: var(--cream-soft);
+}
+
+/* ---------- Tarjeta rascable ---------- */
+
+.card-screen .card-intro .eyebrow {
+  color: var(--ember-bright);
+}
+
+.card-screen .card-intro > p:last-child {
+  color: var(--cream-soft);
+}
+
+.card-screen .scratch-card {
+  background: #0b0708;
+  box-shadow:
+    0 40px 90px -30px #000,
+    0 0 0 1px rgba(248, 238, 230, 0.1),
+    0 0 70px -8px rgba(200, 16, 46, 0.55);
+}
+
+.card-screen .scratch-card__reveal {
+  background:
+    radial-gradient(circle at 50% 16%, rgba(200, 16, 46, 0.55), #080607 68%),
+    linear-gradient(180deg, transparent 55%, rgba(47, 158, 107, 0.12));
+}
+
+.card-screen .scratch-card__reveal::before {
+  border-color: rgba(248, 238, 230, 0.12);
+}
+
+.card-screen .scratch-card__kicker {
+  color: var(--mint-bright);
+}
+
+.card-screen .scratch-card__name {
+  color: var(--cream);
+}
+
+.card-screen .scratch-card__message {
+  color: var(--cream-soft);
+}
+
+.card-screen .scratch-card__sparkle {
+  color: var(--mint-bright);
+  text-shadow: 0 0 16px rgba(108, 240, 173, 0.6);
+}
+
+.card-screen .scratch-card__button {
+  border-color: rgba(255, 61, 82, 0.4);
+  background: rgba(200, 16, 46, 0.16);
+  color: var(--cream);
+}
+
+.card-screen .scratch-card__button:hover {
+  border-color: var(--ember-bright);
+  background: rgba(200, 16, 46, 0.3);
+}
+
+.card-screen .card-secret {
+  color: var(--cream-soft);
+}
+
+.card-screen .invalid-card p {
+  color: var(--cream-soft);
+}
+
+/* ---------- Tipografía algo más grande ---------- */
+
+.card-screen .eyebrow {
+  font-size: 13.5px;
+}
+
+.card-screen .code-chip {
+  font-size: 13px;
+}
+
+.card-screen .room-panel__foot,
+.card-screen .field__hint,
+.card-screen .ready-card__hint,
+.card-screen .waiting-hint,
+.card-screen .room-chip {
+  font-size: 14px;
+}
+
+.card-screen .field__label {
+  font-size: 14px;
+}
+
+.card-screen .field-error {
+  font-size: 14.5px;
+}
+
+.card-screen .form-error,
+.card-screen .notice,
+.card-screen .muted,
+.card-screen .room-loading p,
+.card-screen .card-secret,
+.card-screen .scratch-card__message,
+.card-screen .scratch-card__button {
+  font-size: 15.5px;
+}
+
+.card-screen .join-person__state {
+  font-size: 13px;
+}
+
+.card-screen .progress__meta {
+  font-size: 13.5px;
+}
+
+.card-screen .room-alert {
+  font-size: 14.5px;
+}
+
+.card-screen .text-btn {
+  font-size: 15px;
+}
+
+.card-screen .card-intro > p:last-child,
+.card-screen .invalid-card p {
+  font-size: 16.5px;
+}
+
+.card-screen .scratch-card__kicker {
+  font-size: 13px;
+}
+
+.card-screen .btn {
+  font-size: 16.5px;
+}
+
+.card-screen .btn--lg {
+  font-size: 17.5px;
+}
+
+/* ---------- Barra de previsualización (solo desarrollo) ---------- */
+
+.preview-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  margin: 10px auto 0;
+  padding: 5px 6px;
+  overflow-x: auto;
+  border: 1px solid rgba(248, 238, 230, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 6, 7, 0.84);
+  box-shadow: 0 18px 40px -20px #000;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  scrollbar-width: none;
+}
+
+.preview-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.preview-nav__label {
+  padding: 0 8px;
+  color: rgba(248, 238, 230, 0.45);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.preview-nav a {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: rgba(248, 238, 230, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.preview-nav a:hover {
+  background: rgba(248, 238, 230, 0.08);
+  color: #fff;
+}
+
+.preview-nav a.is-active {
+  background: var(--ember);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .card-screen {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .card-screen .card-intro {
+    margin: 16px 0 18px;
+  }
+
+  .card-screen .scratch-card {
+    width: min(100%, 340px);
+  }
+
+  .card-screen .scratch-card-wrap {
+    gap: 14px;
+  }
+
+  .card-screen .card-secret {
+    margin-top: 16px;
+  }
+
+  .card-screen .code-chip {
+    font-size: 12px;
+  }
+
+  .preview-nav__label {
+    display: none;
+  }
+}
+
